@@ -1,0 +1,412 @@
+<style>
+    .container {
+        max-width: none;
+        margin: 0;
+        padding: 20px;
+    }
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 16px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .header h1 {
+        margin: 0;
+        font-weight: 600;
+        font-size: 1.8rem;
+        color: #24292f;
+    }
+
+    .date-picker {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 14px;
+        flex-wrap: wrap;
+    }
+
+    .date-picker label {
+        font-weight: 400;
+        color: #656d76;
+    }
+
+    .date-picker input {
+        padding: 6px 8px;
+        border: 1px solid #d0d7de;
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 14px;
+    }
+
+    .date-picker button {
+        padding: 6px 12px;
+        background-color: #f6f8fa;
+        border: 1px solid #d0d7de;
+        border-radius: 6px;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 14px;
+        color: #24292f;
+    }
+
+    .date-picker button:hover {
+        background-color: #f3f4f6;
+    }
+
+    .controls {
+        margin-bottom: 24px;
+    }
+
+    .homework-section h2 {
+        margin: 0 0 16px 0;
+        font-weight: 600;
+        font-size: 1.3rem;
+        color: #24292f;
+    }
+
+    .subject-badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        font-weight: 500;
+        border: 1px solid transparent;
+        margin-right: 8px;
+        margin-bottom: 5px;
+    }
+
+    .subject-CHIN { 
+        background-color: #ffc6ff; 
+        color: #654e65;
+        border-color: #e6b3e6;
+    }
+
+    .subject-ENG { 
+        background-color: #a0c4ff; 
+        color: #3f4e65;
+        border-color: #87b1ff;
+    }
+
+    .subject-MATH { 
+        background-color: #ffd6a5; 
+        color: #655441;
+        border-color: #ffcd92;
+    }
+
+    .subject-CS { 
+        background-color: #caffbf; 
+        color: #50654b;
+        border-color: #b7ffac;
+    }
+
+    .subject-Other { 
+        background-color: #f1f3f4; 
+        color: #5f6368;
+        border-color: #dadce0;
+    }
+
+    .loading {
+        text-align: center;
+        padding: 48px;
+        color: #656d76;
+        font-style: italic;
+    }
+
+    .error {
+        padding: 16px;
+        background-color: #fff8f8;
+        color: #cf222e;
+        border: 1px solid #ffdddd;
+        border-radius: 6px;
+        margin: 24px 0;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 24px 16px;
+        color: #656d76;
+        font-style: italic;
+    }
+
+    /* Table styles remain similar to before */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 24px;
+        border: 1px solid #d0d7de;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    th, td {
+        padding: 12px 16px;
+        text-align: left;
+        border-bottom: 1px solid #d0d7de;
+        vertical-align: top;
+    }
+
+    th {
+        background-color: #f6f8fa;
+        font-weight: 600;
+        color: #24292f;
+        font-size: 14px;
+    }
+
+    tr:last-child td {
+        border-bottom: none;
+    }
+
+    td strong {
+        font-weight: 600;
+        color: #24292f;
+    }
+
+    td em {
+        color: #656d76;
+        font-style: normal;
+        font-size: 13px;
+    }
+
+    /* List view styles */
+    .list-view {
+        display: block;
+    }
+
+    .day-section {
+        margin-bottom: 24px;
+    }
+
+    .day-section h3 {
+        margin: 0 0 12px 0;
+        font-size: 1.4rem;
+        color: #24292f;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .date-subscript {
+        font-size: 0.9rem;
+        color: #656d76;
+        font-weight: normal;
+    }
+
+    .list-item {
+        background-color: #ffffff;
+        border: 1px solid #d0d7de;
+        border-radius: 6px;
+        padding: 12px 16px;
+        margin-bottom: 10px;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .assignment-name {
+        font-weight: 600;
+        color: #24292f;
+        margin: 4px 0;
+        font-size: 1.05rem;
+    }
+
+    .due-info {
+        color: #57606a;
+        font-size: 0.95rem;
+        margin: 5px 0;
+    }
+
+    .notes {
+        color: #57606a;
+        font-size: 0.9rem;
+        margin-top: 8px;
+        padding-top: 8px;
+        border-top: 1px solid #eaeef2;
+    }
+
+    .upcoming-section h3 {
+        color: #57606a;
+    }
+
+    /* Control panel styles */
+    .dropdown-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .dropdown {
+        position: relative;
+        display: inline-block;
+    }
+
+    .dropdown-btn {
+        padding: 6px 14px;
+        background-color: #f6f8fa;
+        border: 1px solid #d0d7de;
+        border-radius: 6px;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 14px;
+        color: #24292f;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .dropdown-btn:hover {
+        background-color: #f3f4f6;
+    }
+
+    .dropdown-content {
+        display: none;
+        position: absolute;
+        background-color: #ffffff;
+        min-width: 260px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+        border: 1px solid #d0d7de;
+        border-radius: 6px;
+        z-index: 100;
+        top: 100%;
+        right: 0;
+        margin-top: 4px;
+        max-height: 80vh;
+        overflow-y: auto;
+        padding: 12px;
+    }
+
+    .dropdown-content.show {
+        display: block;
+    }
+
+    .control-section {
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #eaeef2;
+    }
+
+    .control-section:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .section-title {
+        display: block;
+        font-weight: 600;
+        color: #24292f;
+        margin-bottom: 8px;
+        font-size: 14px;
+    }
+
+    .dropdown-content label {
+        display: flex;
+        align-items: center;
+        padding: 6px 0;
+        cursor: pointer;
+        font-size: 14px;
+        color: #24292f;
+        gap: 8px;
+    }
+
+    .dropdown-content label:hover {
+        color: #0969da;
+    }
+
+    .radio-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        margin-top: 4px;
+    }
+
+    .dropdown-content input[type="checkbox"],
+    .dropdown-content input[type="radio"] {
+        margin: 0;
+        accent-color: #0969da;
+    }
+
+    .view-toggle {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 12px;
+    }
+
+    .view-toggle label {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        cursor: pointer;
+    }
+
+    /* Mobile responsiveness */
+    @media (max-width: 768px) {
+        .container {
+            padding: 15px;
+        }
+        
+        .header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+        
+        .date-picker {
+            width: 100%;
+            justify-content: flex-start;
+        }
+        
+        .dropdown-content {
+            min-width: 90vw;
+            left: 0;
+            right: 0;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .section-title {
+            font-size: 15px;
+        }
+    }
+</style>
+
+<div class="container">
+    <div class="header">
+        <h1>Homework List</h1>
+        <div class="date-picker">
+            <div id="controls-container"></div>
+            <input type="date" id="dateInput" />
+            <button onclick="loadHomework()">Refresh</button>
+        </div>
+    </div>
+
+    <div id="loading" class="loading">
+        Loading homework...
+    </div>
+
+    <div id="error" class="error" style="display: none;"></div>
+
+    <div id="homework-container" style="display: none;">
+        <div id="list-view" class="list-view">
+            <div id="list-view-content"></div>
+        </div>
+        
+        <div id="table-view" style="display: none;">
+            <div class="homework-section" data-section="assigned-today">
+                <h2>Assigned Today</h2>
+                <div id="assigned-today-content"></div>
+            </div>
+
+            <div class="homework-section" data-section="due-soon">
+                <h2>Due Tomorrow</h2>
+                <div id="due-soon-content"></div>
+            </div>
+
+            <div class="homework-section" data-section="upcoming">
+                <h2>Upcoming Homework</h2>
+                <div id="upcoming-content"></div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class 4B</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cabin:ital,wght@0,400..700;1,400..700&family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Tagesschrift&family=Tinos:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a6ca731a5d.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/pocketbase@0.21.1/dist/pocketbase.umd.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/showdown@2.1.0/dist/showdown.min.js"></script>
+
+    <style>
+        /* Original Desktop Styles - DO NOT CHANGE */
+        html, body {
+            height: 100%;
+            margin: 0%;
+        }
+        body {
+            font-family: "Cabin", Arial, Helvetica, sans-serif;
+            color: #000000;
+        }
+        #main {
+            background-color: #f8fff6;
+            height: 100%;
+            width: 100%;
+            display: flex;
+        }
+        #content {
+            overflow: scroll;
+            background-color: #ffffff;
+            width: 85vw;
+            border-radius: 10px;
+            margin: 0.6rem;
+            border: 1px solid #eaeaea;
+            padding: 1rem;
+        }
+        #sidebar {
+            width: 15vw;
+            border-radius: 15px;
+            padding: 1rem;
+            line-height: 0%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        #center {
+            position: absolute;
+            left: 48%;
+            font-size: x-large;
+        }
+        .navButton {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            padding: 1rem;
+            width: 85%;
+            border-radius: 15px;
+            color: #444746;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .navButton:hover {
+            background-color: #e8f5e8;
+        }
+        .navButtonSelected {
+            background-color: #c4f1a9;
+        }
+        #showcase {
+            margin-top: 9rem;
+            display: flex;
+            flex-direction: row;
+            gap: 0.5rem;
+        }
+        #showcase1 {
+            display: flex;
+            flex-direction: column;
+            border-radius: 10px;
+            padding: 1.5rem;
+            background-color: #e8f0fe;
+        }
+        #showcase2 {
+            display: flex;
+            flex-direction: column;
+            border-radius: 10px;
+            padding: 1.5rem;
+            background-color: #f3e8fd;
+            width: 160px;
+        }
+        #showcase3 {
+            display: flex;
+            flex-direction: column;
+            border-radius: 10px;
+            padding: 1.5rem;
+            background-color: #e6f4ea;
+            width: 160px;
+        }
+        #showcase4 {
+            display: flex;
+            flex-direction: column;
+            border-radius: 10px;
+            padding: 1.5rem;
+            background-color: #feefe3;
+            width: 160px;
+        }
+        #centerShowcase {
+            display: flex;
+            width: 100%;
+            flex-direction: column;
+            align-items: center;
+        }
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            font-style: italic;
+            color: #666;
+        }
+        .error {
+            text-align: center;
+            padding: 2rem;
+            color: #d93025;
+            background-color: #fce8e6;
+            border-radius: 5px;
+            margin: 1rem;
+        }
+
+        /* AGGRESSIVE MOBILE OVERRIDES - ONLY FOR MOBILE */
+        @media screen and (max-width: 768px) {
+            html, body {
+                height: auto !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            
+            body {
+                font-size: 14px !important;
+            }
+            
+            #main {
+                height: auto !important;
+                min-height: 100vh !important;
+                flex-direction: column !important;
+                padding: 0 !important;
+            }
+            
+            #sidebar {
+                width: 100% !important;
+                flex-direction: row !important;
+                overflow-x: auto !important;
+                overflow-y: hidden !important;
+                padding: 0.75rem !important;
+                gap: 0.5rem !important;
+                border-radius: 0 !important;
+                background-color: #ffffff !important;
+                border-bottom: 1px solid #eaeaea !important;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1) !important;
+                position: sticky !important;
+                top: 0 !important;
+                z-index: 100 !important;
+                line-height: normal !important;
+            }
+            
+            #sidebar h2 {
+                display: none !important;
+            }
+            
+            .navButton {
+                min-width: auto !important;
+                width: auto !important;
+                white-space: nowrap !important;
+                padding: 0.6rem 0.8rem !important;
+                font-size: 13px !important;
+                gap: 0.4rem !important;
+                flex-shrink: 0 !important;
+            }
+            
+            .navButton i {
+                font-size: 14px !important;
+            }
+            
+            #content {
+                width: 100% !important;
+                margin: 0 !important;
+                border-radius: 0 !important;
+                border: none !important;
+                padding: 1rem !important;
+                overflow: visible !important;
+                flex: 1 !important;
+            }
+            
+            #center {
+                position: static !important;
+                left: auto !important;
+                text-align: center !important;
+                font-size: 1.5rem !important;
+                margin: 1rem 0 !important;
+            }
+            
+            #center h2 {
+                margin: 0.5rem 0 !important;
+                font-size: 1.4rem !important;
+            }
+            
+            #showcase {
+                margin-top: 1rem !important;
+                flex-direction: column !important;
+                gap: 1rem !important;
+                width: 80vw;
+            }
+            
+            #showcase1, #showcase2, #showcase3, #showcase4 {
+                width: 100% !important;
+                max-width: none !important;
+                min-width: none !important;
+                padding: 1.25rem !important;
+                text-align: center !important;
+                align-items: center !important;
+            }
+            
+            #showcase svg {
+                width: 120px !important;
+                height: 120px !important;
+                margin-bottom: 1rem !important;
+            }
+            
+            #showcase i {
+                font-size: 80px !important;
+                margin-bottom: 1rem !important;
+                margin-left: 0 !important;
+                margin: 1rem !important;
+            }
+            
+            #centerShowcase {
+                padding: 0 !important;
+            }
+            
+            /* Make tables responsive */
+            table {
+                width: 100% !important;
+                display: block !important;
+                overflow-x: auto !important;
+                white-space: nowrap !important;
+                border-collapse: collapse !important;
+            }
+            
+            table thead,
+            table tbody,
+            table tr {
+                display: table !important;
+                width: 100% !important;
+                table-layout: fixed !important;
+            }
+            
+            table th,
+            table td {
+                padding: 0.5rem 0.25rem !important;
+                font-size: 12px !important;
+            }
+            
+            /* Improve touch targets */
+            button, 
+            .dropdown-btn,
+            .navButton {
+                min-height: 44px !important;
+                -webkit-tap-highlight-color: rgba(0,0,0,0.1) !important;
+            }
+            
+            /* Fix any overflow issues */
+            * {
+                box-sizing: border-box !important;
+            }
+            
+            /* Hide horizontal scrollbars on main container */
+            #main {
+                overflow-x: hidden !important;
+            }
+        }
+        
+        /* Extra small mobile devices */
+        @media screen and (max-width: 480px) {
+            .navButton {
+                padding: 0.5rem 0.6rem !important;
+                font-size: 12px !important;
+            }
+            
+            #center h2 {
+                font-size: 1.2rem !important;
+            }
+            
+            #showcase1, #showcase2, #showcase3, #showcase4 {
+                padding: 1rem !important;
+            }
+            
+            #showcase svg {
+                width: 100px !important;
+                height: 100px !important;
+            }
+            
+            #showcase i {
+                font-size: 60px !important;
+            }
+            
+            table th,
+            table td {
+                font-size: 11px !important;
+                padding: 0.4rem 0.2rem !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="main">
+        <div id="sidebar">
+            <h2 style="color: #46573d;">
+                Class 4B
+            </h2>
+            <div class="navButton navButtonSelected" data-page="home">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </div>
+            <div class="navButton" data-page="hw">
+                <i class="fa-solid fa-list"></i>
+                Homework List
+            </div>
+            <div class="navButton" data-page="posts">
+                <i class="fa-solid fa-comment"></i>
+                Posts
+            </div>
+            <div class="navButton" data-page="info">
+                <i class="fa-solid fa-circle-question"></i>
+                Info
+            </div>
+            <div class="navButton" data-page="files">
+                <i class="fa-solid fa-file"></i>
+                Files
+            </div>
+        </div>
+        <div id="content">
+            <div id="center">
+                <h2>
+                    Welcome to Class 4B
+                </h2>
+            </div>
+            <div id="centerShowcase">
+                <div id="showcase">
+                    <div id="showcase1">
+                        <svg width="160" height="160" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 171 160">
+                            <style type="text/css">
+                                .stack-rect1 {
+                                    fill: #ffc6ff;
+                                }
+                                .stack-rect2 {
+                                    fill: #a0c4ff;
+                                }
+                                .stack-rect3 {
+                                    fill: #ffd6a5;
+                                }
+                                .stack-rect4 {
+                                    fill: #caffbf;
+                                }
+                                .stack-text1 {
+                                    fill: #654e65;
+                                }
+                                .stack-text2 {
+                                    fill: #3f4e65;
+                                }
+                                .stack-text3 {
+                                    fill: #655441;
+                                }
+                                .stack-text4 {
+                                    fill: #50654b;
+                                }
+                            </style>  
+                            <rect class="stack-rect4" x="10" y="90" width="120" height="24" rx="4" ry="4" transform="rotate(-8 70 102)"/>
+                            <text class="stack-text4" x="70" y="108" transform="rotate(-8 70 102)">Chinese</text>
+                            
+                            <rect class="stack-rect3" x="16" y="60" width="120" height="24" rx="4" ry="4" transform="rotate(-4 76 72)"/>
+                            <text class="stack-text3" x="76" y="78" transform="rotate(-4 76 72)">English</text>
+                        
+                            <rect class="stack-rect2" x="24" y="30" width="120" height="24" rx="4" ry="4" transform="rotate(2 84 42)"/>
+                            <text class="stack-text2" x="84" y="48" transform="rotate(2 84 42)">Math</text>
+                            
+                            <rect class="stack-rect1" x="30" y="0" width="120" height="24" rx="4" ry="4" transform="rotate(6 90 12)"/>
+                            <text class="stack-text1" x="90" y="18" transform="rotate(6 90 12)">CS</text>
+                        </svg>
+                        Keep track of assigned<br>homework.
+                    </div>
+                    <div id="showcase2">
+                        <i class="fa-regular fa-note-sticky" style="color: #b189b1; font-size: 120px; margin-bottom: 40px; margin-left: 25px;"></i>
+                        Know more about the <br>Class Association.
+                    </div>
+                    <div id="showcase3">
+                        <i class="fa-solid fa-paperclip" style="color: #b5c1b9; font-size: 120px; margin-bottom: 40px; margin-left: 25px;"></i>
+                        Find useful files and<br>links.
+                    </div>
+                    <div id="showcase4">
+                        <i class="fa-solid fa-bullhorn" style="color: #cbbfb5; font-size: 120px; margin-bottom: 40px; margin-left: 25px;"></i>
+                        Get important reminders<br>and announcements.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Store the original home content
+        const originalHomeContent = document.getElementById('content').innerHTML;
+        
+        // Function to update URL without reloading the page
+        function updateURL(pageName) {
+            const newURL = pageName === 'home' ? '/' : `/${pageName}`;
+            history.pushState({page: pageName}, '', newURL);
+        }
+        
+        // Function to load content from external HTML files
+        async function loadPageContent(pageName) {
+            const contentDiv = document.getElementById('content');
+            
+            // Show loading message
+            contentDiv.innerHTML = '<div class="loading">Loading...</div>';
+            
+            try {
+                // Construct the file path
+                const filePath = `/${pageName}.html`;
+                
+                // Fetch the HTML content
+                const response = await fetch(filePath);
+                
+                if (!response.ok) {
+                    throw new Error(`Failed to load ${pageName}.html`);
+                }
+                
+                const htmlContent = await response.text();
+                
+                // Replace the content
+                contentDiv.innerHTML = htmlContent;
+
+                if (pageName == "hw"){
+                    setTimeout(() => {
+                        document.getElementById('dateInput').addEventListener('change', loadHomework);
+                        document.getElementById('dateInput').value = new Date().toISOString().split('T')[0];
+                        loadHomework()   
+                    }, 100)
+                }
+                if(pageName == "posts") {
+                    loadMarkdownContent("fud0iy0kb43kd69")
+                }
+                if(pageName == "info") {
+                    loadMarkdownContent("4jlsi0zye7ei7n7")
+                }
+                if(pageName == "files") {
+                    loadLinksCollection()
+                }
+                
+            } catch (error) {
+                // Show error message if file cannot be loaded
+                contentDiv.innerHTML = `
+                    <div class="error">
+                        <h3>Error Loading Page</h3>
+                        <p>Could not load ${pageName}.html</p>
+                        <p>Error: ${error.message}</p>
+                    </div>
+                `;
+                console.error('Error loading page:', error);
+            }
+        }
+        
+        // Function to update active navigation button
+        function updateActiveNavButton(activeButton) {
+            // Remove selected class from all buttons
+            document.querySelectorAll('.navButton').forEach(button => {
+                button.classList.remove('navButtonSelected');
+            });
+            
+            // Add selected class to the clicked button
+            activeButton.classList.add('navButtonSelected');
+        }
+        
+        // Function to handle page navigation
+        function navigateToPage(pageName, button) {
+            // Update active button
+            updateActiveNavButton(button);
+            
+            // Update URL
+            updateURL(pageName);
+            
+            // Load appropriate content
+            if (pageName === 'home') {
+                // Show original home content
+                document.getElementById('content').innerHTML = originalHomeContent;
+            } else {
+                // Load external HTML file
+                loadPageContent(pageName);
+            }
+        }
+        
+        // Handle browser back/forward navigation
+        window.addEventListener('popstate', function(event) {
+            if (event.state && event.state.page) {
+                const pageName = event.state.page;
+                const button = document.querySelector(`[data-page="${pageName}"]`);
+                if (button) {
+                    navigateToPage(pageName, button);
+                }
+            }
+        });
+        
+        // Add event listeners to all navigation buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            const navButtons = document.querySelectorAll('.navButton');
+            
+            navButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const pageName = this.getAttribute('data-page');
+                    navigateToPage(pageName, this);
+                });
+            });
+            
+            // Set initial URL state
+            const currentPage = document.querySelector('.navButtonSelected').getAttribute('data-page');
+            history.replaceState({page: currentPage}, '', currentPage === 'home' ? '/' : `/${currentPage}`);
+        });
+    </script>
+
+
+<script>
+    // Initialize PocketBase client
+    const pb = new PocketBase('https://67e2174q4tpcvud.pocketbasecloud.com/');
+
+    // Initialize and load preferences
+    let preferences = {
+        viewMode: 'list',  // 'list' or 'table'
+        showTime: true,
+        fields: {
+            subject: true,
+            name: true,
+            assigned: false,
+            due: true,
+            timeLeft: false,
+            notes: false
+        },
+        subjects: {
+            CHIN: true,
+            ENG: true,
+            MATH: true,
+            CS: true,
+            Other: true
+        }
+    };
+
+    // Fixed timezone conversion functions
+    function convertUTCToHK(utcDateString) {
+        const utcDate = new Date(utcDateString);
+        // Add 8 hours (28800000 milliseconds) for Hong Kong timezone
+        return new Date(utcDate.getTime() + (8 * 60 * 60 * 1000));
+    }
+
+    function getCurrentHKDate() {
+        const now = new Date();
+        // Add 8 hours to get Hong Kong time
+        return new Date(now.getTime() + (8 * 60 * 60 * 1000));
+    }
+
+    function getHKDate(date) {
+        if (typeof date === 'string') {
+            date = new Date(date);
+        }
+        // Add 8 hours to convert to Hong Kong timezone
+        return new Date(date.getTime() + (8 * 60 * 60 * 1000));
+    }
+
+    // Load preferences from localStorage
+    function loadPreferences() {
+        try {
+            const savedPrefs = localStorage.getItem('homeworkPrefs');
+            if (savedPrefs) {
+                const prefs = JSON.parse(savedPrefs);
+                
+                // Update for backward compatibility
+                if (prefs.viewMode === true) prefs.viewMode = 'list';
+                if (prefs.viewMode === false) prefs.viewMode = 'table';
+                
+                preferences = prefs;
+            }
+        } catch (e) {
+            console.error("Error loading preferences:", e);
+        }
+        return preferences;
+    }
+
+    // Save preferences to localStorage
+    function savePreferences() {
+        preferences = getPreferencesState();
+        try {
+            localStorage.setItem('homeworkPrefs', JSON.stringify(preferences));
+        } catch (e) {
+            console.error("Error saving preferences:", e);
+        }
+    }
+
+    // Get current preferences state
+    function getPreferencesState() {
+        return {
+            viewMode: document.querySelector('input[name="view-mode"]:checked')?.value || 'list',
+            showTime: document.getElementById('toggle-showTime')?.checked ?? true,
+            fields: {
+                subject: document.getElementById('toggle-subject')?.checked ?? true,
+                name: document.getElementById('toggle-name')?.checked ?? true,
+                assigned: document.getElementById('toggle-assigned')?.checked ?? false,
+                due: document.getElementById('toggle-due')?.checked ?? true,
+                timeLeft: document.getElementById('toggle-timeLeft')?.checked ?? false,
+                notes: document.getElementById('toggle-notes')?.checked ?? false
+            },
+            subjects: {
+                CHIN: document.getElementById('toggle-CHIN')?.checked ?? true,
+                ENG: document.getElementById('toggle-ENG')?.checked ?? true,
+                MATH: document.getElementById('toggle-MATH')?.checked ?? true,
+                CS: document.getElementById('toggle-CS')?.checked ?? true,
+                Other: document.getElementById('toggle-Other')?.checked ?? true
+            }
+        };
+    }
+
+    // Initialize preferences on load
+    document.addEventListener('DOMContentLoaded', function() {
+        loadPreferences();
+        
+        // Set today as default date in Hong Kong timezone
+        const todayHK = getCurrentHKDate();
+        const todayString = todayHK.toISOString().split('T')[0];
+        if (document.getElementById('dateInput')) {
+            document.getElementById('dateInput').value = todayString;
+        }
+        
+        initializeControls();
+        loadHomework();
+    });
+
+    function initializeControls() {
+        // Apply preferences to UI
+        if (preferences.viewMode) {
+            const radio = document.querySelector(`input[name="view-mode"][value="${preferences.viewMode}"]`);
+            if (radio) radio.checked = true;
+        }
+        
+        // Set field toggles
+        Object.keys(preferences.fields).forEach(field => {
+            const checkbox = document.getElementById(`toggle-${field}`);
+            if (checkbox) checkbox.checked = preferences.fields[field];
+        });
+        
+        // Set subject toggles
+        Object.keys(preferences.subjects).forEach(subject => {
+            const checkbox = document.getElementById(`toggle-${subject}`);
+            if (checkbox) checkbox.checked = preferences.subjects[subject];
+        });
+        
+        // Set time toggle
+        const timeToggle = document.getElementById('toggle-showTime');
+        if (timeToggle) timeToggle.checked = preferences.showTime;
+    }
+
+    // Updated formatDate function with proper noon hiding
+    function formatDate(dateString, showTime = true) {
+        const hkDate = convertUTCToHK(dateString);
+        
+        // Check if time is exactly 12:00:00 in HK timezone
+        const isExactlyNoon = hkDate.getHours() == 0 && hkDate.getMinutes() == 0;
+        
+        // Only show time if it's not exactly noon and showTime option is enabled
+        if (!isExactlyNoon && showTime) {
+            return hkDate.toLocaleDateString('en-HK', {
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+        
+        return hkDate.toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric'
+        });
+    }
+    
+    // Format date as dd/mm for subscript (removed timezone parameter)
+    function formatDateSubscript(dateString) {
+        const hkDate = convertUTCToHK(dateString);
+        return hkDate.toLocaleDateString('en-GB', {
+            day: '2-digit', 
+            month: '2-digit'
+        });
+    }
+    
+    // Calculate time left with Hong Kong timezone awareness
+    function calculateTimeLeft(dueDate, referenceDate) {
+        const nowHK = getHKDate(referenceDate);
+        const dueHK = convertUTCToHK(dueDate);
+        
+        // Check if we're on today's date in HK timezone
+        const isToday = isSameDayHK(nowHK, getCurrentHKDate());
+        const isExactlyNoon = dueHK.getHours() === 12 && dueHK.getMinutes() === 0 && dueHK.getSeconds() === 0;
+        
+        // Only show "Overdue" for items with exact time due today that have passed
+        const isDueToday = isTodayHK(dueDate);
+        const hasPassed = dueHK.getTime() < nowHK.getTime();
+        
+        if (isDueToday && !isExactlyNoon && hasPassed) {
+            return 'Overdue';
+        }
+        
+        // If it's today and we have a specific time, show precise time remaining
+        if (isToday && !isExactlyNoon) {
+            const fullTimeDiff = dueHK.getTime() - nowHK.getTime();
+            
+            if (fullTimeDiff <= 0) {
+                return 'Overdue';
+            }
+            
+            const hours = Math.floor(fullTimeDiff / (1000 * 60 * 60));
+            const minutes = Math.floor((fullTimeDiff % (1000 * 60 * 60)) / (1000 * 60));
+            
+            if (hours < 1) {
+                return `${minutes}m left`;
+            } else if (hours < 24) {
+                return `${hours}h ${minutes}m left`;
+            } else {
+                return `${Math.floor(hours/24)}d ${hours % 24}h left`;
+            }
+        }
+        
+        // For non-specific times or other dates, use day-based calculation
+        const referenceDateOnlyHK = new Date(nowHK.getFullYear(), nowHK.getMonth(), nowHK.getDate());
+        const dueDateOnlyHK = new Date(dueHK.getFullYear(), dueHK.getMonth(), dueHK.getDate());
+        
+        const timeDiff = dueDateOnlyHK.getTime() - referenceDateOnlyHK.getTime();
+        const daysDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+        
+        if (daysDiff < 0) {
+            return `${Math.abs(daysDiff)} days overdue`;
+        } else if (daysDiff === 0) {
+            return 'Due today';
+        } else if (daysDiff === 1) {
+            return 'Due tomorrow';
+        } else if (daysDiff <= 7) {
+            return `In ${daysDiff} days`;
+        } else {
+            return `${daysDiff} days left`;
+        }
+    }
+
+    function isTodayHK(date) {
+        const todayHK = getCurrentHKDate();
+        const dateHK = convertUTCToHK(date);
+        
+        return dateHK.getDate() === todayHK.getDate() &&
+            dateHK.getMonth() === todayHK.getMonth() &&
+            dateHK.getFullYear() === todayHK.getFullYear();
+    }
+
+    // Check if an item should show as overdue
+    function shouldShowAsOverdue(hw) {
+        const dueDateHK = convertUTCToHK(hw.due);
+        const nowHK = getCurrentHKDate();
+        
+        // Only show as overdue if:
+        // 1. Due today
+        // 2. Has exact time (not exactly noon)  
+        // 3. Time has passed
+        const isDueToday = isTodayHK(hw.due);
+        const isExactlyNoon = dueDateHK.getHours() === 12 && 
+                            dueDateHK.getMinutes() === 0 && 
+                            dueDateHK.getSeconds() === 0;
+        const hasPassed = dueDateHK.getTime() < nowHK.getTime();
+        
+        return isDueToday && !isExactlyNoon && hasPassed;
+    }
+
+
+    // Check if two dates are the same day in Hong Kong timezone
+    function isSameDayHK(date1, date2) {
+        const hkDate1 = getHKDate(date1);
+        const hkDate2 = getHKDate(date2);
+        return hkDate1.getFullYear() === hkDate2.getFullYear() &&
+               hkDate1.getMonth() === hkDate2.getMonth() &&
+               hkDate1.getDate() === hkDate2.getDate();
+    }
+
+    // Check if two dates are the same day (legacy function for compatibility)
+    function isSameDay(date1, date2) {
+        return isSameDayHK(date1, date2);
+    }
+    
+    // Create subject badge
+    function createSubjectBadge(subject) {
+        return `<span class="subject-badge subject-${subject}">${subject}</span>`;
+    }
+    
+    // Get visible fields based on toggles
+    function getVisibleFields() {
+        return {
+            subject: document.getElementById('toggle-subject')?.checked ?? true,
+            name: document.getElementById('toggle-name')?.checked ?? true,
+            assigned: document.getElementById('toggle-assigned')?.checked ?? false,
+            due: document.getElementById('toggle-due')?.checked ?? true,
+            timeLeft: document.getElementById('toggle-timeLeft')?.checked ?? false,
+            notes: document.getElementById('toggle-notes')?.checked ?? false
+        };
+    }
+    
+    // Get visible subjects based on toggles
+    function getVisibleSubjects() {
+        return {
+            CHIN: document.getElementById('toggle-CHIN')?.checked ?? true,
+            ENG: document.getElementById('toggle-ENG')?.checked ?? true,
+            MATH: document.getElementById('toggle-MATH')?.checked ?? true,
+            CS: document.getElementById('toggle-CS')?.checked ?? true,
+            Other: document.getElementById('toggle-Other')?.checked ?? true
+        };
+    }
+    
+    // Filter homework by visible subjects
+    function filterHomeworkBySubject(homework) {
+        const visibleSubjects = getVisibleSubjects();
+        return homework.filter(hw => visibleSubjects[hw.subject]);
+    }
+    
+    // Hide/show sections based on content
+    function toggleSectionVisibility(sectionId, hasContent) {
+        const section = document.querySelector(`[data-section="${sectionId}"]`);
+        if (section) {
+            section.style.display = hasContent ? 'block' : 'none';
+        }
+    }
+    
+    // Organize homework by date categories using Hong Kong timezone
+    function organizeHomework(homework, referenceDateString) {
+    const referenceDateHK = getHKDate(referenceDateString);
+    referenceDateHK.setHours(0, 0, 0, 0);
+    
+    // Prepare category buckets
+    const categories = {
+        assignedToday: [],
+        dueToday: [],
+        dueTomorrow: [],
+        dueThisWeek: []
+    };
+    
+    // Add "Later" categories for each day up to the end of the week
+    for (let i = 2; i < 7; i++) {
+        const date = new Date(referenceDateHK);
+        date.setDate(date.getDate() + i);
+        date.setHours(0, 0, 0, 0);
+        
+        const dayName = date.toLocaleDateString('en-US', { 
+            weekday: 'long'
+        });
+        categories[dayName.toLowerCase()] = [];
+    }
+    
+    categories.later = [];
+    
+    // Categorize homework using Hong Kong timezone
+    homework.forEach(hw => {
+        const assignedDateHK = convertUTCToHK(hw.assigned);
+        assignedDateHK.setHours(0, 0, 0, 0);
+        
+        const dueDateHK = convertUTCToHK(hw.due);
+        dueDateHK.setHours(0, 0, 0, 0);
+        
+        // Track assignment date in HK timezone (exclude overdue from this category)
+        if (assignedDateHK.getTime() === referenceDateHK.getTime() && !shouldShowAsOverdue(hw)) {
+            categories.assignedToday.push(hw);
+        }
+        
+        // Calculate days difference in HK timezone
+        const daysDiff = Math.ceil((dueDateHK - referenceDateHK) / (1000 * 60 * 60 * 24));
+        
+        // Categorize by due date relative to reference date
+        if (daysDiff === 0) {
+            // Allow all today items (including overdue) in dueToday
+            categories.dueToday.push(hw);
+        } else if (daysDiff === 1 && !shouldShowAsOverdue(hw)) {
+            // Exclude overdue from tomorrow
+            categories.dueTomorrow.push(hw);
+        } else if (daysDiff > 1 && daysDiff <= 6 && !shouldShowAsOverdue(hw)) {
+            // Exclude overdue from this week categories
+            const dayName = dueDateHK.toLocaleDateString('en-US', { 
+                weekday: 'long'
+            }).toLowerCase();
+            if (categories[dayName]) {
+                categories[dayName].push(hw);
+            } else {
+                categories.dueThisWeek.push(hw);
+            }
+        } else if (daysDiff > 6 && !shouldShowAsOverdue(hw)) {
+            // Exclude overdue from later category
+            categories.later.push(hw);
+        }
+    });
+    
+    // Sort each category by due date then subject
+    Object.keys(categories).forEach(category => {
+        categories[category].sort((a, b) => {
+            const dueDiff = new Date(a.due) - new Date(b.due);
+            if (dueDiff !== 0) return dueDiff;
+            return a.subject.localeCompare(b.subject);
+        });
+    });
+    
+    return categories;
+}
+
+
+
+    // Organize homework specifically for list view using Hong Kong timezone
+    function organizeHomeworkForList(homework, referenceDateString) {
+    const referenceDateHK = getHKDate(referenceDateString);
+    referenceDateHK.setHours(0, 0, 0, 0);
+    
+    // Prepare structure for the week
+    const dayStructure = [];
+    
+    // Create 7 days starting from reference date in HK timezone
+    for (let i = 0; i < 7; i++) {
+        const date = new Date(referenceDateHK);
+        date.setDate(date.getDate() + i);
+        date.setHours(0, 0, 0, 0);
+        
+        let dayName;
+        if (i === 0) dayName = 'Today';
+        else if (i === 1) dayName = 'Tomorrow';
+        else dayName = date.toLocaleDateString('en-US', { 
+            weekday: 'long'
+        });
+        
+        dayStructure.push({
+            date: date,
+            name: dayName,
+            assignments: []
+        });
+    }
+    
+    // Add "Later" section
+    dayStructure.push({
+        name: 'Later',
+        assignments: []
+    });
+    
+    // Sort homework by due date
+    homework = [...homework].sort((a, b) => new Date(a.due) - new Date(b.due));
+    
+    // Put assignments in the right bucket using HK timezone
+    homework.forEach(hw => {
+        const dueDateHK = convertUTCToHK(hw.due);
+        dueDateHK.setHours(0, 0, 0, 0);
+        
+        const timeDiff = dueDateHK.getTime() - referenceDateHK.getTime();
+        const daysDiff = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+        
+        // Check if this item qualifies to show as overdue
+        if (daysDiff < 0 && !shouldShowAsOverdue(hw)) {
+            // Item is overdue but doesn't meet criteria - don't show it anywhere
+            return;
+        }
+        
+        let bucketIndex;
+        if (daysDiff < 0) {
+            // Only overdue items that meet criteria reach here
+            bucketIndex = 0; // Put qualifying overdue items in Today bucket
+        } else if (daysDiff === 0) {
+            bucketIndex = 0; // Today
+        } else if (daysDiff === 1) {
+            bucketIndex = 1; // Tomorrow
+        } else if (daysDiff <= 6) {
+            bucketIndex = daysDiff; // Correct day of the week
+        } else {
+            bucketIndex = 7; // Later section
+        }
+        
+        if (bucketIndex >= 0 && bucketIndex < dayStructure.length) {
+            dayStructure[bucketIndex].assignments.push(hw);
+        }
+    });
+    
+    return dayStructure;
+}
+
+
+    // Create homework table with proper noon hiding
+    function createHomeworkTable(homeworkList, sectionId) {
+        const filteredHomework = filterHomeworkBySubject(homeworkList);
+        const visibleFields = getVisibleFields();
+        const showTime = document.getElementById('toggle-showTime')?.checked ?? true;
+        const referenceDate = document.getElementById('dateInput')?.value || getCurrentHKDate().toISOString().split('T')[0];
+        
+        if (filteredHomework.length === 0) {
+            if (sectionId) {
+                toggleSectionVisibility(sectionId, false);
+            }
+            return '<div class="empty-state">No homework found</div>';
+        }
+        
+        if (sectionId) {
+            toggleSectionVisibility(sectionId, true);
+        }
+        
+        // Build header
+        let headerHtml = '<tr>';
+        if (visibleFields.subject) headerHtml += '<th>Subject</th>';
+        if (visibleFields.name) headerHtml += '<th>Assignment</th>';
+        if (visibleFields.assigned) headerHtml += '<th>Assigned</th>';
+        if (visibleFields.due) headerHtml += '<th>Due</th>';
+        if (visibleFields.timeLeft) headerHtml += '<th>Time Left</th>';
+        if (visibleFields.notes) headerHtml += '<th>Notes</th>';
+        headerHtml += '</tr>';
+        
+        // Build rows
+        const rowsHtml = filteredHomework.map(hw => {
+            let rowHtml = '<tr>';
+            if (visibleFields.subject) rowHtml += `<td>${createSubjectBadge(hw.subject)}</td>`;
+            if (visibleFields.name) rowHtml += `<td><strong>${hw.name}</strong></td>`;
+            if (visibleFields.assigned) {
+                const assignedDateHK = convertUTCToHK(hw.assigned);
+                rowHtml += `<td>${assignedDateHK.toLocaleDateString('en-US', {
+                    month: 'short',
+                    day: 'numeric'
+                })}</td>`;
+            }
+            
+            // Format due date with proper noon hiding
+            const dueDateHK = convertUTCToHK(hw.due);
+            const isExactlyNoon = dueDateHK.getHours() == 0 && dueDateHK.getMinutes() == 0;
+            
+            if (visibleFields.due) {
+                if (!isExactlyNoon && showTime) {
+                    rowHtml += `<td>${dueDateHK.toLocaleDateString('en-US', {
+                        month: 'short',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    })}</td>`;
+                } else {
+                    rowHtml += `<td>${formatDate(hw.due, false)}</td>`;
+                }
+            }
+            
+            if (visibleFields.timeLeft) {
+                rowHtml += `<td><em>${calculateTimeLeft(hw.due, referenceDate)}</em></td>`;
+            }
+            if (visibleFields.notes) rowHtml += `<td>${hw.other || ''}</td>`;
+            rowHtml += '</tr>';
+            return rowHtml;
+        }).join('');
+        
+        return `
+            <table>
+                <thead>${headerHtml}</thead>
+                <tbody>${rowsHtml}</tbody>
+            </table>
+        `;
+    }
+
+    // Create homework list with proper noon hiding
+    function createHomeworkList(homeworkList) {
+        const filteredHomework = filterHomeworkBySubject(homeworkList);
+        const visibleFields = getVisibleFields();
+        const referenceDate = document.getElementById('dateInput')?.value || getCurrentHKDate().toISOString().split('T')[0];
+        const showTime = document.getElementById('toggle-showTime')?.checked ?? true;
+        const isToday = isSameDayHK(getHKDate(referenceDate), getCurrentHKDate());
+        
+        if (filteredHomework.length === 0) {
+            toggleSectionVisibility('list-view', false);
+            return '<div class="empty-state">No homework found</div>';
+        }
+        
+        toggleSectionVisibility('list-view', true);
+        
+        // Organize homework for list view
+        const dayStructure = organizeHomeworkForList(filteredHomework, referenceDate);
+        
+        // Create sections for each day with assignments
+        let sectionsHtml = '';
+        
+        dayStructure.forEach((day, index) => {
+            if (day.assignments && day.assignments.length > 0) {
+                const assignmentsHtml = day.assignments.map(hw => {
+                    let item = '<div class="list-item">';
+                    
+                    // Subject badge at top
+                    if (visibleFields.subject) {
+                        item += createSubjectBadge(hw.subject);
+                    }
+                    
+                    // Assignment name
+                    if (visibleFields.name) {
+                        item += `<div class="assignment-name">${hw.name}</div>`;
+                    }
+                    
+                    // Due date info with proper noon hiding
+                    if (visibleFields.due || visibleFields.timeLeft) {
+                        let dueInfo = '';
+                        
+                        const dueDateHK = convertUTCToHK(hw.due);
+                        const isExactlyNoon = dueDateHK.getHours() === 0 && 
+                                           dueDateHK.getMinutes() === 0;
+                        
+                        if (visibleFields.due) {
+                            // Only show time if it's today and not exactly noon
+                            if (isToday && !isExactlyNoon && showTime) {
+                                dueInfo += dueDateHK.toLocaleDateString('en-US', {
+                                    month: 'short',
+                                    day: 'numeric',
+                                    hour: '2-digit',
+                                    minute: '2-digit'
+                                });
+                            } else {
+                                dueInfo += dueDateHK.toLocaleDateString('en-US', {
+                                    month: 'short',
+                                    day: 'numeric'
+                                });
+                                
+                                // Add day name for future dates
+                                if (index > 0 && index < 7) {
+                                    dueInfo += ` (${day.name})`;
+                                }
+                            }
+                        }
+                        
+                        // Add time remaining if applicable
+                        if (visibleFields.timeLeft && isToday && !isExactlyNoon) {
+                            dueInfo += ` • ${calculateTimeLeft(hw.due, referenceDate)}`;
+                        }
+                        
+                        if (dueInfo) {
+                            item += `<div class="due-info">${dueInfo}</div>`;
+                        }
+                    }
+                    
+                    // Notes
+                    if (visibleFields.notes && hw.other) {
+                        item += `<div class="notes">${hw.other}</div>`;
+                    }
+                    
+                    item += '</div>';
+                    return item;
+                }).join('');
+                
+                // Format the day heading
+                let heading = day.name;
+                if (index < 7 && index > 1 && day.date) {  // Days of the week after Tomorrow
+                    heading += ` <span class="date-subscript">${formatDateSubscript(day.date.toISOString())}</span>`;
+                }
+                
+                sectionsHtml += `
+                    <div class="day-section">
+                        <h3>${heading}</h3>
+                        <div class="assignments-list">
+                            ${assignmentsHtml}
+                        </div>
+                    </div>
+                `;
+            }
+        });
+        
+        return sectionsHtml || '<div class="empty-state">No homework found</div>';
+    }
+    
+    // Dropdown functionality
+    function toggleDropdown(dropdownId) {
+        const dropdown = document.getElementById(dropdownId);
+        if (dropdown) {
+            dropdown.classList.toggle('show');
+        }
+    }
+    
+    // Close dropdown when clicking outside
+    window.addEventListener('click', function(event) {
+        if (!event.target.matches('.dropdown-btn') && 
+            !event.target.closest('.dropdown-btn')) {
+            const dropdowns = document.getElementsByClassName('dropdown-content');
+            for (let i = 0; i < dropdowns.length; i++) {
+                const openDropdown = dropdowns[i];
+                if (openDropdown.classList.contains('show')) {
+                    openDropdown.classList.remove('show');
+                }
+            }
+        }
+    });
+    
+    // Update display when toggles change
+    function updateDisplay() {
+        savePreferences();
+        loadHomework();
+    }
+    
+    // Load and display homework with Hong Kong timezone awareness
+    async function loadHomework() {
+        const selectedDate = document.getElementById('dateInput')?.value || getCurrentHKDate().toISOString().split('T')[0];
+        
+        if (document.getElementById('loading')) document.getElementById('loading').style.display = 'block';
+        if (document.getElementById('error')) document.getElementById('error').style.display = 'none';
+        if (document.getElementById('homework-container')) document.getElementById('homework-container').style.display = 'none';
+        
+        try {
+            let homework = await pb.collection('hw').getFullList({
+                sort: 'due,subject',
+            });
+            
+            // Filter out past homework (older than 14 days) using Hong Kong timezone
+            const twoWeeksAgoHK = getCurrentHKDate();
+            twoWeeksAgoHK.setDate(twoWeeksAgoHK.getDate() - 14);
+            homework = homework.filter(hw => {
+                const hwDueHK = convertUTCToHK(hw.due);
+                return hwDueHK >= twoWeeksAgoHK;
+            });
+            
+            const prefs = loadPreferences();
+            
+            // Add controls if not already present
+            if (document.getElementById('controls-container') && !document.getElementById('toggle-subject')) {
+                document.getElementById('controls-container').innerHTML = createControls();
+                initializeControls();
+            }
+            
+            // Update content based on view mode
+            if (prefs.viewMode === 'list') {
+                if (document.getElementById('table-view')) document.getElementById('table-view').style.display = 'none';
+                if (document.getElementById('list-view')) document.getElementById('list-view').style.display = 'block';
+                
+                // Update list view content
+                if (document.getElementById('list-view-content')) {
+                    document.getElementById('list-view-content').innerHTML = createHomeworkList(homework);
+                }
+                
+                // Check if list view has content
+                const hasListContent = document.querySelector('#list-view .assignments-list') !== null;
+                toggleSectionVisibility('list-view', hasListContent);
+            } else {
+                if (document.getElementById('list-view')) document.getElementById('list-view').style.display = 'none';
+                if (document.getElementById('table-view')) document.getElementById('table-view').style.display = 'block';
+                
+                // Organize homework for table view
+                const organized = organizeHomework(homework, selectedDate);
+                
+                // Update table sections
+                if (document.getElementById('assigned-today-content')) {
+                    document.getElementById('assigned-today-content').innerHTML = 
+                        createHomeworkTable(organized.assignedToday, 'assigned-today');
+                }
+                if (document.getElementById('due-soon-content')) {
+                    document.getElementById('due-soon-content').innerHTML = 
+                        createHomeworkTable(organized.dueTomorrow, 'due-soon');
+                }
+                if (document.getElementById('upcoming-content')) {
+                    document.getElementById('upcoming-content').innerHTML = 
+                        createHomeworkTable(organized.later, 'upcoming');
+                }
+            }
+            
+            if (document.getElementById('loading')) document.getElementById('loading').style.display = 'none';
+            if (document.getElementById('homework-container')) document.getElementById('homework-container').style.display = 'block';
+            
+        } catch (error) {
+            console.error('Error loading homework:', error);
+            if (document.getElementById('loading')) document.getElementById('loading').style.display = 'none';
+            if (document.getElementById('error')) {
+                document.getElementById('error').style.display = 'block';
+                document.getElementById('error').innerHTML = `
+                    <strong>Error Loading Homework</strong><br>
+                    Could not connect to PocketBase or fetch homework data.<br>
+                    <em>${error.message}</em>
+                `;
+            }
+        }
+    }
+
+    // Create control panel with dropdowns
+    function createControls() {
+        const prefs = getPreferencesState();
+        
+        return `
+            <div class="dropdown-container">
+                <div class="dropdown">
+                    <button class="dropdown-btn" onclick="toggleDropdown('view-options-dropdown')">
+                        View Options
+                    </button>
+                    <div class="dropdown-content" id="view-options-dropdown">
+                        <div class="control-section">
+                            <label class="section-title">View Mode</label>
+                            <div class="radio-group">
+                                <label><input type="radio" name="view-mode" value="list" ${prefs.viewMode === 'list' ? 'checked' : ''} onchange="updateDisplay()"> List View</label>
+                                <label><input type="radio" name="view-mode" value="table" ${prefs.viewMode === 'table' ? 'checked' : ''} onchange="updateDisplay()"> Table View</label>
+                            </div>
+                        </div>
+                        
+                        <div class="control-section">
+                            <label class="section-title">Displayed Fields</label>
+                            <label><input type="checkbox" id="toggle-subject" ${prefs.fields.subject ? 'checked' : ''} onchange="updateDisplay()"> Subject</label>
+                            <label><input type="checkbox" id="toggle-name" ${prefs.fields.name ? 'checked' : ''} onchange="updateDisplay()"> Assignment</label>
+                            <label><input type="checkbox" id="toggle-due" ${prefs.fields.due ? 'checked' : ''} onchange="updateDisplay()"> Due Date</label>
+                            <label><input type="checkbox" id="toggle-timeLeft" ${prefs.fields.timeLeft ? 'checked' : ''} onchange="updateDisplay()"> Time Remaining</label>
+                            <label><input type="checkbox" id="toggle-showTime" ${prefs.showTime ? 'checked' : ''} onchange="updateDisplay()"> Show Exact Time</label>
+                            <label><input type="checkbox" id="toggle-notes" ${prefs.fields.notes ? 'checked' : ''} onchange="updateDisplay()"> Notes</label>
+                        </div>
+                        
+                        <div class="control-section">
+                            <label class="section-title">Subjects to Display</label>
+                            <label><input type="checkbox" id="toggle-CHIN" ${prefs.subjects.CHIN ? 'checked' : ''} onchange="updateDisplay()"> Chinese</label>
+                            <label><input type="checkbox" id="toggle-ENG" ${prefs.subjects.ENG ? 'checked' : ''} onchange="updateDisplay()"> English</label>
+                            <label><input type="checkbox" id="toggle-MATH" ${prefs.subjects.MATH ? 'checked' : ''} onchange="updateDisplay()"> Math</label>
+                            <label><input type="checkbox" id="toggle-CS" ${prefs.subjects.CS ? 'checked' : ''} onchange="updateDisplay()"> CS</label>
+                            <label><input type="checkbox" id="toggle-Other" ${prefs.subjects.Other ? 'checked' : ''} onchange="updateDisplay()"> Other</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+</script>
+
+
+
+        <script>
+        const converter = new showdown.Converter({
+            tables: true,
+            strikethrough: true,
+            tasklists: true,
+            ghCodeBlocks: true,
+            smoothLivePreview: true
+        });
+
+        async function loadMarkdownContent(id) {
+            const app = document.getElementById('app');
+            
+            try {
+                // Replace 'posts' with your collection name and 'RECORD_ID' with the actual record ID
+                const collectionName = '4b_data';
+                const recordId = id; // You can also get this from URL parameters
+                
+                // Fetch the record from PocketBase
+                const record = await pb.collection(collectionName).getOne(recordId);
+                
+                // Convert markdown content to HTML
+                const htmlContent = converter.makeHtml(record.text);
+                
+                // Render the content
+                app.innerHTML = `
+                    <article class="content">
+                        <div class="markdown-content">
+                            ${htmlContent}
+                        </div>
+                    </article>
+                `;
+                
+            } catch (error) {
+                app.innerHTML = `
+                    <div class="error">
+                        <h3>Error loading content</h3>
+                        <p>${error.message}</p>
+                    </div>
+                `;
+                console.error('Error:', error);
+            }
+        }
+    </script>
+    <script>
+        function extractDomain(url) {
+        try {
+            const urlObj = new URL(url);
+            return urlObj.hostname;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function getFaviconUrl(url) {
+        const domain = extractDomain(url);
+        if (domain) {
+            return `https://www.google.com/s2/favicons?domain=${domain}&sz=48`;
+        }
+        return null;
+    }
+    
+    function convertGoogleDriveUrl(url) {
+        const driveShareRegex = /https:\/\/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)\/view/;
+        const match = url.match(driveShareRegex);
+        
+        if (match && match[1]) {
+            const fileId = match[1];
+            return `https://drive.google.com/uc?export=download&id=${fileId}`;
+        }
+        
+        return url;
+    }
+
+    function isGoogleDriveUrl(url) {
+        return url.includes('drive.google.com');
+    }
+
+    async function loadLinksCollection() {
+        const app = document.getElementById('app');
+        
+        try {
+            const collectionName = '4b_data';
+            const records = await pb.collection(collectionName).getFullList({
+                sort: 'category,title'
+            });
+
+            const validLinks = records.filter(record => 
+                record.url && record.url.trim() !== ''
+            );
+
+            if (validLinks.length === 0) {
+                app.innerHTML = `
+                    <div class="error">
+                        <h3>No Valid Links Found</h3>
+                        <p>All records in the collection have empty URL fields.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const linksByCategory = {};
+            validLinks.forEach(link => {
+                const category = link.category || 'Uncategorized';
+                if (!linksByCategory[category]) {
+                    linksByCategory[category] = [];
+                }
+                linksByCategory[category].push(link);
+            });
+
+            let html = '';
+            const sortedCategories = Object.keys(linksByCategory).sort();
+
+            sortedCategories.forEach(category => {
+                const links = linksByCategory[category];
+                
+                html += `
+                    <div class="category-section">
+                        <h2 class="category-header">${category}</h2>
+                `;
+
+                links.forEach(link => {
+                    const originalUrl = link.url;
+                    const convertedUrl = convertGoogleDriveUrl(originalUrl);
+                    const isDriveUrl = isGoogleDriveUrl(originalUrl);
+                    const faviconUrl = getFaviconUrl(originalUrl);
+
+                    html += `
+                        <div class="link-card">
+                            ${faviconUrl ? `<img src="${faviconUrl}" alt="Site icon" class="link-favicon" onerror="this.style.display='none'">` : ''}
+                            <div class="link-content">
+                                <a href="${convertedUrl}" class="link-title" target="_blank" rel="noopener noreferrer">
+                                    ${link.title || 'Untitled Resource'}
+                                    ${isDriveUrl ? '<span class="drive-indicator">Drive</span>' : ''}
+                                </a>
+                                <div class="link-description">
+                                    ${link.description || 'No description available.'}
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                html += '</div>';
+            });
+
+            app.innerHTML = html;
+
+        } catch (error) {
+            app.innerHTML = `
+                <div class="error">
+                    <h3>Error Loading Links</h3>
+                    <p><strong>Error:</strong> ${error.message}</p>
+                </div>
+            `;
+            console.error('Error:', error);
+        }
+    }
+
+    </script>
+
+</body>
+</html>
